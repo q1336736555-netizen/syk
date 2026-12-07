@@ -1,0 +1,448 @@
+.ov-form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ov-form * {
+  box-sizing: border-box;
+}
+.ov-form button,
+.ov-form select {
+  cursor: pointer;
+}
+.ov-form button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+.ov-form input:not([type='checkbox']):not([type='file']),
+.ov-form textarea,
+.ov-form select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  min-height: 36px;
+  padding: 8px 10px;
+  font: inherit;
+  outline: none;
+}
+.ov-form textarea {
+  resize: vertical;
+}
+.ov-form input:focus-visible,
+.ov-form textarea:focus-visible,
+.ov-form select:focus-visible {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 14%, transparent);
+}
+.ov-form input::placeholder,
+.ov-form textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.78;
+}
+.ov-form select option {
+  background: var(--surface);
+  color: var(--ink);
+}
+.ov-form input[type='checkbox'] {
+  accent-color: var(--teal);
+}
+.ov-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 15px;
+}
+.ov-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.ov-field-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.ov-span {
+  grid-column: 1/-1;
+}
+.ov-section {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--surface) 65%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+}
+.ov-section-heading,
+.ov-actions,
+.ov-footer,
+.ov-inline,
+.ov-chips,
+.ov-tabs,
+.ov-metrics {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ov-section-heading {
+  justify-content: space-between;
+  gap: 12px;
+}
+.ov-section-heading h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.ov-section-heading h3 svg {
+  color: var(--teal);
+}
+.ov-section-heading select {
+  width: auto;
+}
+.ov-footer,
+.ov-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.ov-footer {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.ov-form .btn,
+.ov-form .icon-btn {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+.ov-muted,
+.ov-form small {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.ov-muted {
+  margin: 0;
+}
+.ov-private {
+  border: 1px solid color-mix(in srgb, var(--teal) 24%, var(--line));
+  border-radius: 14px;
+  padding: 14px;
+  background: color-mix(in srgb, var(--teal) 5%, transparent);
+}
+.ov-private summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  color: var(--teal);
+  flex-wrap: wrap;
+}
+.ov-private summary::after {
+  content: '⌄';
+  margin-left: auto;
+}
+.ov-private[open] summary::after {
+  transform: rotate(180deg);
+}
+.ov-private summary span {
+  font-size: 11px;
+  font-weight: 500;
+}
+.ov-private .ov-grid {
+  margin-top: 15px;
+}
+.ov-dynamic {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 8px;
+}
+.ov-error,
+.ov-feedback {
+  font-size: 12px;
+  line-height: 1.65;
+  padding: 9px 12px;
+  margin: 0;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+.ov-error,
+.ov-restore {
+  color: #a7344a;
+  background: color-mix(in srgb, #d75c6b 12%, var(--surface));
+}
+.ov-feedback,
+.ov-shield {
+  color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 9%, var(--surface));
+}
+.ov-shield {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.ov-shield.remote {
+  color: #986318;
+  background: color-mix(in srgb, #eead42 15%, var(--surface));
+}
+.ov-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 13px;
+  padding: 14px;
+}
+.ov-upload > div {
+  flex: 1;
+  min-width: 160px;
+}
+.ov-upload strong,
+.ov-upload small {
+  display: block;
+}
+.ov-upload > svg {
+  color: var(--teal);
+}
+.ov-lab-list {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+}
+.ov-lab-slot + .ov-lab-slot {
+  border-top: 1px solid var(--line);
+}
+.ov-lab-list > p {
+  padding: 16px;
+}
+.ov-lab-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+}
+.ov-lab-ident {
+  min-width: 0;
+  flex: 1;
+}
+.ov-lab-ident strong,
+.ov-lab-ident small {
+  display: block;
+}
+.ov-form .ov-lab-row > input {
+  width: 110px;
+}
+.ov-lab-flag {
+  min-width: 45px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  border-radius: 99px;
+  padding: 3px;
+}
+.ov-lab-flag.high,
+.ov-lab-flag.abnormal {
+  color: #a6374b;
+  background: color-mix(in srgb, #e35772 14%, var(--surface));
+}
+.ov-lab-flag.low {
+  color: #366cab;
+  background: color-mix(in srgb, #78abdd 18%, var(--surface));
+}
+.ov-lab-flag.normal {
+  color: var(--teal);
+}
+.ov-lab-extra {
+  background: var(--soft);
+  padding: 13px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ov-metrics,
+.ov-chips,
+.ov-tabs {
+  flex-wrap: wrap;
+}
+.ov-metrics {
+  gap: 6px 17px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ov-metrics b {
+  color: var(--ink);
+  font-size: 14px;
+}
+.ov-pill,
+.ov-tabs button {
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--muted);
+  padding: 5px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: inherit;
+  font-size: 12px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.ov-pill.selected,
+.ov-tabs .selected {
+  color: var(--teal);
+  border-color: color-mix(in srgb, var(--teal) 30%, var(--line));
+  background: color-mix(in srgb, var(--teal) 9%, var(--surface));
+  font-weight: 650;
+}
+.ov-tabs {
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 4px;
+}
+.ov-tabs button {
+  flex: 1;
+  border-color: transparent;
+  border-radius: 9px;
+  justify-content: center;
+  padding: 8px;
+}
+.ov-tabs .selected {
+  background: var(--surface);
+  box-shadow: 0 2px 5px #183a4220;
+}
+.ov-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.ov-preview-scroll {
+  max-width: 100%;
+  max-height: 260px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.ov-preview-scroll table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-size: 12px;
+}
+.ov-preview-scroll td,
+.ov-preview-scroll th {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  white-space: nowrap;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ov-preview-scroll th {
+  position: sticky;
+  top: 0;
+  background: var(--soft);
+  color: var(--muted);
+  z-index: 1;
+}
+.ov-custom {
+  max-width: 320px;
+}
+.ov-custom button {
+  flex-shrink: 0;
+}
+.ov-form .ov-export-footer > select {
+  width: auto;
+}
+.ov-export-footer > button:first-child {
+  margin-right: auto;
+}
+.ov-settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ov-template-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ov-danger-link {
+  color: #b5495c;
+  background: transparent;
+  border: 0;
+  font: inherit;
+}
+.ov-restore {
+  padding: 12px;
+  border-radius: 10px;
+  display: grid;
+  gap: 8px;
+}
+.ov-danger {
+  background: #a83c50;
+  color: white;
+}
+.ov-spin {
+  animation: ov-spin 1s linear infinite;
+}
+@keyframes ov-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 610px) {
+  .ov-grid,
+  .ov-template-grid,
+  .ov-lab-extra {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ov-dynamic {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ov-section {
+    padding: 12px;
+  }
+  .ov-lab-row {
+    gap: 5px;
+  }
+  .ov-form .ov-lab-row > input {
+    width: 70px;
+  }
+  .ov-private summary span {
+    width: 100%;
+  }
+}
+@media (max-width: 400px) {
+  .ov-grid,
+  .ov-template-grid,
+  .ov-lab-extra {
+    grid-template-columns: 1fr;
+  }
+  .ov-form .ov-export-footer > select {
+    max-width: 40%;
+  }
+  .ov-section-heading {
+    flex-wrap: wrap;
+  }
+}

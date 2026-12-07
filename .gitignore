@@ -1,0 +1,10 @@
+.venv/
+data/
+.local-tmp/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.build/
+/dist/
+/smoke-test.log
+/.oncovault-smoke-*/
